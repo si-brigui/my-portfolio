@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import defensePhoto from "../assets/photos/defense-front.jpg";
 import "./projects.css";
 
 // Images (adjust names if yours differ)
@@ -28,7 +29,7 @@ const TABS = [
 const THESIS = {
   title: "Conversational Control for a Domestic Cleaning Robot",
   badge: "Bachelor Thesis · 2026",
-  place: "TU Dortmund University",
+  place: "Chair of Human-AI Interaction, TU Dortmund · Supervised by Prof. Dr. Sven Mayer",
   description:
     "A voice-based interaction system that lets people control a cleaning robot in natural language. An LLM pipeline extracts the task (what, where, when) from speech. When information is missing or ambiguous, the robot asks back instead of guessing. Evaluated through a large-scale scenario benchmark and a user study.",
   tech: [
@@ -251,17 +252,14 @@ export default function Projects() {
 
       {showThesis ? (
         <article className="thesis">
-          <div className="thesis__art" aria-hidden="true">
-            <div className="thesis__bubble thesis__bubble--user">
-              “Clean the kitchen later.”
-            </div>
-            <div className="thesis__bubble thesis__bubble--robot">
-              Sure. What time should I start?
-            </div>
-            <div className="thesis__robot">
-              <span />
-            </div>
-          </div>
+          <figure className="thesis__art">
+            <img
+              src={defensePhoto}
+              alt="Mohamed Radhi Brigui presenting his Bachelor thesis at TU Dortmund"
+              loading="lazy"
+            />
+            <figcaption>Thesis defense · September 2026</figcaption>
+          </figure>
 
           <div className="thesis__body">
             <div className="thesis__labels">

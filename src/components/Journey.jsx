@@ -1,5 +1,6 @@
 import "./Journey.css";
 import tisfPhoto from "../assets/journey/tisf-2019.jpg";
+import defenseSide from "../assets/photos/defense-side.jpg";
 
 const STEPS = [
   {
@@ -16,6 +17,10 @@ const STEPS = [
     place: "TU Dortmund University",
     text: "Thesis: “Conversational Human-in-the-Loop Control for a Domestic Cleaning Robot”. AI-focused electives in Probabilistic Reasoning & Machine Learning, Knowledge Representation, and Efficient Algorithms.",
     tags: ["Bachelor Thesis", "Software Lab (SoPra)", "Scientific Computing"],
+    image: {
+      src: defenseSide,
+      alt: "Presenting the Bachelor thesis at the Chair of Human-AI Interaction",
+    },
   },
   {
     period: "2019",

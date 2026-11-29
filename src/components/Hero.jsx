@@ -1,5 +1,5 @@
 import "./Hero.css";
-import astronaut from "../assets/astronaut.svg";
+import portrait from "../assets/photos/graduation.jpg";
 
 const FOCUS = ["LLMs", "Human-AI Interaction", "Human-Robot Interaction"];
 
@@ -55,7 +55,16 @@ export default function Hero() {
         {/* RIGHT */}
         <div className="hero__art">
           <div className="hero__planetGlow" aria-hidden="true" />
-          <img className="hero__img" src={astronaut} alt="" />
+          <figure className="hero__photo">
+            <img
+              src={portrait}
+              alt="Mohamed Radhi Brigui at his TU Dortmund graduation, Class of 2026"
+            />
+            <figcaption>
+              <span className="hero__dot" aria-hidden="true" />
+              B.Sc. Computer Science · TU Dortmund, Class of 2026
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
