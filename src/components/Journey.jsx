@@ -28,6 +28,10 @@ const STEPS = [
       alt: "TISF 2019 award ceremony on stage in Taiwan",
     },
     links: [
+      {
+        href: "https://www.ntsec.edu.tw/science/detail.aspx?a=21&cat=15653&sid=15732",
+        label: "Official project page (NTSEC)",
+      },
       { href: "/certificates/tisf-2019-award.jpg", label: "View award certificate" },
       { href: "/certificates/tisf-2019-project.pdf", label: "Read project abstract" },
     ],
