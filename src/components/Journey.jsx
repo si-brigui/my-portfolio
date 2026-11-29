@@ -21,13 +21,16 @@ const STEPS = [
     period: "2019",
     title: "4th Award · Taiwan International Science Fair (TISF)",
     place: "National Taiwan Science Education Center (NTSEC) · representing ATAST, Tunisia",
-    text: "With my teammate Yassine Ben Said, I presented “Turn-On: Free Food and Renewable Energy”, a project that turns food waste into renewable energy. The project won the Fourth Award.",
-    tags: ["Research", "Renewable Energy", "Teamwork"],
+    text: "With my teammate Yassine Ben Said, I presented “Turn-On: Free Food and Renewable Energy” in the Environmental Engineering category. The idea: a bike-powered device turns pedaling into stored electricity, and a smart distribution machine gives out free food or transport tickets in return for the energy produced. We built a working prototype, a SolidWorks 3D model and ran a user survey. The project won the Fourth Award.",
+    tags: ["Environmental Engineering", "Prototyping", "Renewable Energy", "Teamwork"],
     image: {
       src: tisfPhoto,
       alt: "TISF 2019 award ceremony on stage in Taiwan",
     },
-    link: { href: "/certificates/tisf-2019-award.jpg", label: "View award certificate" },
+    links: [
+      { href: "/certificates/tisf-2019-award.jpg", label: "View award certificate" },
+      { href: "/certificates/tisf-2019-project.pdf", label: "Read project abstract" },
+    ],
   },
   {
     period: "2016 – 2018",
@@ -73,15 +76,20 @@ export default function Journey() {
                   <img src={s.image.src} alt={s.image.alt} loading="lazy" />
                 </figure>
               ) : null}
-              {s.link ? (
-                <a
-                  className="journey__link"
-                  href={s.link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {s.link.label} ↗
-                </a>
+              {s.links ? (
+                <div className="journey__links">
+                  {s.links.map((l) => (
+                    <a
+                      key={l.href}
+                      className="journey__link"
+                      href={l.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {l.label} ↗
+                    </a>
+                  ))}
+                </div>
               ) : null}
             </div>
           </li>

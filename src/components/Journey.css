@@ -159,9 +159,15 @@
   object-fit: cover;
 }
 
+.journey__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
 .journey__link {
   display: inline-block;
-  margin-top: 14px;
   color: #c7c1ff;
   font-weight: 800;
   font-size: 13px;
