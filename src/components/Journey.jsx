@@ -21,7 +21,7 @@ const STEPS = [
     period: "2019",
     title: "4th Award · Taiwan International Science Fair (TISF)",
     place: "National Taiwan Science Education Center (NTSEC) · representing ATAST, Tunisia",
-    text: "With my teammate Yassine Ben Said, I presented “Turn-On: Free Food and Renewable Energy” in the Environmental Engineering category. The idea: a bike-powered device turns pedaling into stored electricity, and a smart distribution machine gives out free food or transport tickets in return for the energy produced. We built a working prototype, a SolidWorks 3D model and ran a user survey. The project won the Fourth Award.",
+    text: "With my teammate Yassine Ben Said, I presented “Turn-On: Free Food and Renewable Energy” in the Environmental Engineering category. The idea: a device turns the rotation of wheels (bicycles, motorbikes, cars) into stored electricity, and a smart distribution machine gives out free food or transport tickets in return for the energy produced. We built a working prototype, a SolidWorks 3D model and ran a user survey. The project won the Fourth Award.",
     tags: ["Environmental Engineering", "Prototyping", "Renewable Energy", "Teamwork"],
     image: {
       src: tisfPhoto,
