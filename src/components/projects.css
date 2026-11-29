@@ -40,7 +40,8 @@
   margin-bottom: 28px;
 }
 
-.projects__heading h2 {
+.projects__heading h2,
+.projects__heading h1 {
   font-size: 52px;
   font-weight: 900;
   letter-spacing: -0.02em;
@@ -364,8 +365,17 @@
   margin-top: 8px;
 }
 
+.thesis__footer {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .thesis__note {
-  margin: 18px 0 0;
+  margin: 0;
   font-size: 13px;
   color: rgba(255, 255, 255, 0.55);
   font-style: italic;
@@ -377,7 +387,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .projects__heading h2 {
+  .projects__heading h2,
+.projects__heading h1 {
     font-size: 44px;
   }
 }
@@ -399,7 +410,8 @@
     grid-template-columns: 1fr;
   }
 
-  .projects__heading h2 {
+  .projects__heading h2,
+.projects__heading h1 {
     font-size: 36px;
   }
 

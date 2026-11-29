@@ -1,4 +1,5 @@
 import "./Hero.css";
+import { Link } from "react-router-dom";
 import portrait from "../assets/photos/graduation.jpg";
 
 const FOCUS = ["LLMs", "Human-AI Interaction", "Human-Robot Interaction"];
@@ -42,9 +43,9 @@ export default function Hero() {
           </ul>
 
           <div className="hero__actions">
-            <a className="hero__btn hero__btn--primary" href="#projects">
+            <Link className="hero__btn hero__btn--primary" to="/projects">
               View my work
-            </a>
+            </Link>
             <a className="hero__link" href="#contact">
               <span>Let&apos;s Connect</span>
               <span className="hero__arrow">→</span>

@@ -1,18 +1,35 @@
 import "./Navbar.css";
+import { Link, NavLink } from "react-router-dom";
+
+const LINKS = [
+  { to: "/", label: "Home", end: true },
+  { to: "/projects", label: "Projects" },
+  { to: "/research", label: "Research" },
+  { to: "/certificates", label: "Certificates" },
+  { to: "/about", label: "About" },
+];
 
 export default function Navbar() {
   return (
     <header className="nav">
       <div className="nav__inner">
         {/* Logo */}
-        <a className="nav__logo" href="#home">M. Brigui</a>
+        <Link className="nav__logo" to="/">
+          M. Brigui
+        </Link>
 
-        {/* Navigation links */}
+
         <nav className="nav__links">
-          <a href="#journey">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#certificates">Certificates</a>
+          {LINKS.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.end}
+              className={({ isActive }) => (isActive ? "is-active" : "")}
+            >
+              {l.label}
+            </NavLink>
+          ))}
         </nav>
 
         {/* Right side */}
@@ -47,9 +64,9 @@ export default function Navbar() {
           </div>
 
           {/* CTA */}
-          <a className="nav__cta" href="#contact">
+          <Link className="nav__cta" to="/#contact">
             Let&apos;s Connect
-          </a>
+          </Link>
         </div>
       </div>
     </header>

@@ -57,3 +57,66 @@ a {
 section {
   box-shadow: inset 0 50px 50px -40px rgba(0, 0, 0, 0.95);
 }
+
+/* ===== Shared: "see more" links between home and sub pages ===== */
+.section-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 34px;
+}
+
+.more-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 14px;
+  color: #fff;
+  background: rgba(124, 108, 255, 0.14);
+  border: 1px solid rgba(124, 108, 255, 0.4);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.more-btn:hover {
+  background: rgba(124, 108, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.more-link {
+  color: #c7c1ff;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.more-link:hover {
+  color: #fff;
+}
+
+/* Sub pages: less top padding, h1 styled like section titles */
+.subpage > section {
+  padding-top: 50px;
+  min-height: 70vh;
+}
+
+.subpage h1 {
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.notfound {
+  text-align: center;
+  padding: 100px 24px;
+}
+
+.notfound p {
+  color: var(--muted);
+  margin: 12px 0 28px;
+}
+
+@media (max-width: 560px) {
+  .subpage h1 {
+    font-size: 36px;
+  }
+}
