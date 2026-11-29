@@ -5,8 +5,8 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__inner">
         <p className="footer__copy">
-          © {new Date().getFullYear()} Mohamed Radhi Brigui. Full-Stack
-          Developer. All rights reserved.
+          © {new Date().getFullYear()} Mohamed Radhi Brigui · M.Sc. Computer
+          Science student · AI &amp; Human-AI Interaction
         </p>
       </div>
     </footer>

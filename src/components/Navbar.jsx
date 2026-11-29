@@ -5,13 +5,13 @@ export default function Navbar() {
     <header className="nav">
       <div className="nav__inner">
         {/* Logo */}
-        <div className="nav__logo">M. Brigui</div>
+        <a className="nav__logo" href="#home">M. Brigui</a>
 
         {/* Navigation links */}
         <nav className="nav__links">
-          <a href="#home">Home</a>
-          <a href="#skills">Skills</a>
+          <a href="#journey">About</a>
           <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
           <a href="#certificates">Certificates</a>
         </nav>
 

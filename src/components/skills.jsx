@@ -1,73 +1,78 @@
-import { useState } from "react";
-import { CircularProgressbar } from "react-circular-progressbar";
-import "react-circular-progressbar/dist/styles.css";
 import "./skills.css";
 
+const GROUPS = [
+  {
+    title: "AI & LLMs",
+    accent: true,
+    items: [
+      "LLM pipelines",
+      "Prompt engineering",
+      "OpenAI API",
+      "Whisper (speech-to-text)",
+      "Streamlit",
+      "Evaluating AI agents",
+      "Machine learning fundamentals",
+    ],
+  },
+  {
+    title: "Research & HCI",
+    accent: true,
+    items: [
+      "User studies",
+      "Human-robot interaction",
+      "Experimental evaluation",
+      "Scientific writing (LaTeX)",
+    ],
+  },
+  {
+    title: "Languages",
+    items: ["Python", "Java", "Kotlin", "C++", "JavaScript", "PHP", "SQL"],
+  },
+  {
+    title: "Web",
+    items: ["React", "Vite", "Tailwind CSS", "HTML & CSS", "REST APIs"],
+  },
+  {
+    title: "Data & Tools",
+    items: [
+      "Git & GitHub",
+      "Jupyter",
+      "Power BI",
+      "MySQL / PostgreSQL",
+      "VS Code",
+      "IntelliJ IDEA",
+    ],
+  },
+  {
+    title: "Ways of working",
+    items: ["Agile & Scrum", "Code reviews", "Teamwork", "Problem solving"],
+  },
+];
+
 export default function Skills() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  // Adding new skills like Problem Solving, Algorithms, etc.
-  const skills = [
-    { name: "Web Development", percentage: 95 },
-    { name: "Full-stack Development", percentage: 85 },
-    { name: "Front-end Development", percentage: 90 },
-    { name: "Back-end Development", percentage: 80 },
-    { name: "Tailwind CSS", percentage: 90 },
-    { name: "Scrum", percentage: 80 },
-    { name: "SQL", percentage: 85 },
-    { name: "PostgreSQL", percentage: 75 },
-    { name: "Problem Solving", percentage: 90 },
-    { name: "Algorithms", percentage: 85 },
-    { name: "Data Structures", percentage: 88 },
-    { name: "Version Control (Git)", percentage: 92 },
-    { name: "Testing & Debugging", percentage: 80 },
-  ];
-
-  const handlePrev = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? skills.length - 1 : prevIndex - 1
-    );
-  };
-
-  const handleNext = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === skills.length - 1 ? 0 : prevIndex + 1
-    );
-  };
-
   return (
     <section id="skills" className="skills">
       <div className="skills__heading">
         <h2>Skills</h2>
         <p>
-          Proficient in front-end and back-end technologies, problem solving,
-          algorithms, and more...
+          From LLM pipelines and user studies to Kotlin, Java and React.
         </p>
       </div>
 
-      <div className="skills__container">
-        {/* Carousel container with arrows to the left and right */}
-        <div className="carousel-container">
-          {/* Left Arrow */}
-          <button onClick={handlePrev} className="carousel-button">
-            {"<"}
-          </button>
-
-          {/* Circular Progressbar */}
-          <div className="skill">
-            <CircularProgressbar
-              value={skills[currentIndex].percentage}
-              text={`${skills[currentIndex].percentage}%`}
-              strokeWidth={8}
-            />
-            <span>{skills[currentIndex].name}</span>
+      <div className="skills__grid">
+        {GROUPS.map((g) => (
+          <div
+            key={g.title}
+            className={`skills__group ${g.accent ? "is-accent" : ""}`}
+          >
+            <h3>{g.title}</h3>
+            <ul>
+              {g.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
-
-          {/* Right Arrow */}
-          <button onClick={handleNext} className="carousel-button">
-            {">"}
-          </button>
-        </div>
+        ))}
       </div>
     </section>
   );

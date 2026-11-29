@@ -1,61 +1,89 @@
 .skills {
-  padding: 60px 24px;
+  padding: 90px 24px;
   background-color: var(--bg);
+}
+
+.skills__heading {
   text-align: center;
+  margin-bottom: 44px;
 }
 
 .skills__heading h2 {
-  font-size: 36px;
-  font-weight: 800;
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin: 0;
   color: var(--text);
 }
 
 .skills__heading p {
-  font-size: 18px;
+  font-size: 16px;
   color: var(--muted);
-  margin-top: 10px;
+  margin: 12px auto 0;
+  max-width: 640px;
+  line-height: 1.55;
 }
 
-.skills__container {
-  margin-top: 40px;
+.skills__grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
-/* Flex container for the carousel */
-.carousel-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px; /* Adjust gap between arrows and circle */
+.skills__group {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 20px;
 }
 
-/* Arrow styles */
-.carousel-button {
-  font-size: 24px;
-  font-weight: bold;
-  color: #ffffff;
-  background-color: rgba(0, 0, 0, 0.5);
-  border-radius: 50%;
-  padding: 10px;
-  cursor: pointer;
-  border: none;
+.skills__group.is-accent {
+  border-color: rgba(124, 108, 255, 0.35);
+  background: rgba(124, 108, 255, 0.07);
 }
 
-.carousel-button:hover {
-  background-color: rgba(0, 0, 0, 0.8);
-}
-
-/* Skill Circle */
-.skill {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 150px;
-  margin-top: 20px;
-}
-
-.skill span {
-  margin-top: 20px;
+.skills__group h3 {
+  margin: 0 0 14px;
   font-size: 18px;
-  font-weight: 600;
-  color: var(--text);
+  font-weight: 900;
+}
+
+.skills__group.is-accent h3 {
+  color: #c7c1ff;
+}
+
+.skills__group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills__group li {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+  }
+  .skills__heading h2 {
+    font-size: 36px;
+  }
 }

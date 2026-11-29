@@ -4,9 +4,28 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-portfolio</title>
+    <title>Mohamed Radhi Brigui · AI &amp; Human-AI Interaction</title>
+    <meta
+      name="description"
+      content="Portfolio of Mohamed Radhi Brigui, M.Sc. Computer Science student at TU Braunschweig focusing on AI, LLMs and human-AI interaction."
+    />
+    <meta property="og:title" content="Mohamed Radhi Brigui · Portfolio" />
+    <meta
+      property="og:description"
+      content="M.Sc. Computer Science student at TU Braunschweig. LLMs, human-AI interaction and human-robot interaction."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mohamed-radhi-brigui-portfolio.netlify.app/" />
+    <meta name="theme-color" content="#06060a" />
   </head>
   <body>
+    <!-- Static copy of the contact form so Netlify Forms can detect it at deploy time -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

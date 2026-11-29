@@ -19,15 +19,76 @@ import phpLoginImg from "../assets/projects/php-login.jpeg";
 
 const TABS = [
   { key: "all", label: "All" },
+  { key: "research", label: "AI & Research" },
+  { key: "university", label: "University" },
   { key: "web", label: "Web" },
   { key: "course", label: "Course" },
 ];
+
+const THESIS = {
+  title: "Conversational Control for a Domestic Cleaning Robot",
+  badge: "Bachelor Thesis · 2026",
+  place: "TU Dortmund University",
+  description:
+    "A voice-based interaction system that lets people control a cleaning robot in natural language. An LLM pipeline extracts the task (what, where, when) from speech. When information is missing or ambiguous, the robot asks back instead of guessing. Evaluated through a large-scale scenario benchmark and a user study.",
+  tech: [
+    "LLMs",
+    "Whisper (speech-to-text)",
+    "Prompt engineering",
+    "iRobot Create 3",
+    "Python",
+  ],
+  areas: ["Human-Robot Interaction", "NLP", "Human-in-the-Loop AI"],
+  note: "Code and detailed results are not public yet.",
+};
 
 export default function Projects() {
   const [activeTab, setActiveTab] = useState("all");
 
   const projects = useMemo(
     () => [
+      /* ===== University ===== */
+      {
+        id: "blokus",
+        title: "Blokus",
+        badge: "SoPra · Team",
+        category: "university",
+        cover: { label: "Blokus", tone: "violet" },
+        description:
+          "Strategy board game built in a team with agile methods: full game rules, AI opponents and multiplayer mode. Git workflow with regular code reviews.",
+        tech: ["Kotlin", "Game AI", "Multiplayer", "Scrum"],
+      },
+      {
+        id: "schiebepoker",
+        title: "Schiebepoker",
+        badge: "SoPra · Solo",
+        category: "university",
+        cover: { label: "Schiebepoker", tone: "blue" },
+        description:
+          "Complete card game built on my own as a solo project: game logic, user interface and state management.",
+        tech: ["Kotlin", "OOP", "Game Logic", "UI"],
+      },
+      {
+        id: "scientific-computing",
+        title: "B-Tree Performance Optimization",
+        badge: "Fachprojekt",
+        category: "university",
+        cover: { label: "SIMD · B-Tree", tone: "teal" },
+        description:
+          "Analyzed and optimized B-tree performance using parallelization, SIMD, prefetching and branch prediction. Built microbenchmarks and presented the results with visualized performance metrics.",
+        tech: ["SIMD", "Parallelization", "Benchmarking", "Performance"],
+      },
+      {
+        id: "hapra",
+        title: "Hardware Lab (HaPra)",
+        badge: "Lab Course",
+        category: "university",
+        cover: { label: "VHDL · FPGA", tone: "amber" },
+        description:
+          "Designed and simulated VHDL circuits, developed embedded systems and optimized FPGA hardware.",
+        tech: ["VHDL", "FPGA", "Embedded Systems"],
+      },
+
       {
         id: "coffee-paradise",
         title: "Coffee Paradise Website",
@@ -159,13 +220,15 @@ export default function Projects() {
     return projects.filter((p) => p.category === activeTab);
   }, [activeTab, projects]);
 
+  const showThesis = activeTab === "all" || activeTab === "research";
+
   return (
     <section className="projects" id="projects">
       <div className="projects__heading">
         <h2>Projects</h2>
         <p>
-          A selection of student and course projects built to practice modern
-          web development.
+          Research on conversational AI, university software projects, and web
+          apps I built along the way.
         </p>
       </div>
 
@@ -186,32 +249,96 @@ export default function Projects() {
         ))}
       </div>
 
-      <div className="projects__grid">
-        {filtered.map((p) => (
-          <article key={p.id} className="project-card">
-            <div className="project-card__imageWrap">
-              <img className="project-card__img" src={p.image} alt={p.title} />
+      {showThesis ? (
+        <article className="thesis">
+          <div className="thesis__art" aria-hidden="true">
+            <div className="thesis__bubble thesis__bubble--user">
+              “Clean the kitchen later.”
             </div>
+            <div className="thesis__bubble thesis__bubble--robot">
+              Sure. What time should I start?
+            </div>
+            <div className="thesis__robot">
+              <span />
+            </div>
+          </div>
 
-            <div className="project-card__body">
-              <div className="project-card__top">
-                <h3 className="project-card__title">{p.title}</h3>
-                <span className="project-card__badge">{p.badge}</span>
-              </div>
+          <div className="thesis__body">
+            <div className="thesis__labels">
+              <span className="thesis__featured">Featured research</span>
+              <span className="project-card__badge">{THESIS.badge}</span>
+            </div>
+            <h3 className="thesis__title">{THESIS.title}</h3>
+            <p className="thesis__place">{THESIS.place}</p>
+            <p className="thesis__desc">{THESIS.description}</p>
 
-              <p className="project-card__desc">{p.description}</p>
-
+            <div className="thesis__group">
+              <span className="thesis__groupLabel">Tech</span>
               <div className="project-card__tech">
-                {p.tech.map((tag) => (
-                  <span key={tag} className="project-card__chip">
-                    {tag}
+                {THESIS.tech.map((t) => (
+                  <span key={t} className="project-card__chip">
+                    {t}
                   </span>
                 ))}
               </div>
             </div>
-          </article>
-        ))}
-      </div>
+            <div className="thesis__group">
+              <span className="thesis__groupLabel">Areas</span>
+              <div className="project-card__tech">
+                {THESIS.areas.map((t) => (
+                  <span key={t} className="project-card__chip is-accent">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <p className="thesis__note">{THESIS.note}</p>
+          </div>
+        </article>
+      ) : null}
+
+      {filtered.length > 0 ? (
+        <div className="projects__grid">
+          {filtered.map((p) => (
+            <article key={p.id} className="project-card">
+              <div className="project-card__imageWrap">
+                {p.image ? (
+                  <img
+                    className="project-card__img"
+                    src={p.image}
+                    alt={p.title}
+                    loading="lazy"
+                  />
+                ) : (
+                  <div
+                    className={`project-card__cover tone-${p.cover.tone}`}
+                    aria-hidden="true"
+                  >
+                    <span>{p.cover.label}</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="project-card__body">
+                <div className="project-card__top">
+                  <h3 className="project-card__title">{p.title}</h3>
+                  <span className="project-card__badge">{p.badge}</span>
+                </div>
+
+                <p className="project-card__desc">{p.description}</p>
+
+                <div className="project-card__tech">
+                  {p.tech.map((tag) => (
+                    <span key={tag} className="project-card__chip">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }

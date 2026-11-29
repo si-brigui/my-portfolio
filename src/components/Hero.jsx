@@ -1,5 +1,7 @@
 import "./Hero.css";
-import astronaut from "../assets/astronaut.svg"; // add your image here
+import astronaut from "../assets/astronaut.svg";
+
+const FOCUS = ["LLMs", "Human-AI Interaction", "Human-Robot Interaction"];
 
 export default function Hero() {
   return (
@@ -12,31 +14,48 @@ export default function Hero() {
       <div className="hero__inner">
         {/* LEFT */}
         <div className="hero__content">
+          <span className="hero__badge">
+            <span className="hero__dot" aria-hidden="true" />
+            M.Sc. Computer Science · TU Braunschweig
+          </span>
+
           <h1 className="hero__title">
-            Hi! I&apos;m Mohamed Radhi Brigui <br />
+            Hi! I&apos;m <span className="hero__name">Mohamed Radhi Brigui</span>
           </h1>
+
           <p className="hero__text">
-            I am a Computer Science student (Informatik) at TU Dortmund
-            University. I aspire to become a web developer and have a strong
-            interest in building modern, user-friendly web applications. I enjoy
-            working with both front-end and back-end technologies and
-            continuously improving my skills in web development, design, and
-            problem-solving through personal projects and academic studies.
+            I&apos;m a Master&apos;s student in Computer Science at TU
+            Braunschweig, focusing on Artificial Intelligence and Human-AI
+            Interaction. For my Bachelor&apos;s thesis at TU Dortmund, I built a
+            voice interface that lets people control a cleaning robot in natural
+            language, using LLMs and speech recognition.
           </p>
-          <a className="hero__link" href="#contact">
-            <span>Let&apos;s Connect</span>
-            <span className="hero__arrow">→</span>
-          </a>
+          <p className="hero__text">
+            I like building AI systems that people understand and trust, and I
+            still enjoy shipping clean web apps with React.
+          </p>
+
+          <ul className="hero__focus" aria-label="Focus areas">
+            {FOCUS.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+
+          <div className="hero__actions">
+            <a className="hero__btn hero__btn--primary" href="#projects">
+              View my work
+            </a>
+            <a className="hero__link" href="#contact">
+              <span>Let&apos;s Connect</span>
+              <span className="hero__arrow">→</span>
+            </a>
+          </div>
         </div>
 
         {/* RIGHT */}
         <div className="hero__art">
           <div className="hero__planetGlow" aria-hidden="true" />
-          <img
-            className="hero__img"
-            src={astronaut}
-            alt="Astronaut illustration"
-          />
+          <img className="hero__img" src={astronaut} alt="" />
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import Journey from "./components/Journey";
 import Skills from "./components/skills";
 import Projects from "./components/projects";
 import Certificates from "./components/certificates";
@@ -11,8 +12,9 @@ export default function App() {
     <div className="page">
       <Navbar />
       <Hero />
-      <Skills />
+      <Journey />
       <Projects />
+      <Skills />
       <Certificates />
       <Contact />
       <Footer />
