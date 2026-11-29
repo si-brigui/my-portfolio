@@ -144,6 +144,37 @@
   color: rgba(255, 255, 255, 0.82);
 }
 
+.journey__photo {
+  margin: 16px 0 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.journey__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: cover;
+}
+
+.journey__link {
+  display: inline-block;
+  margin-top: 14px;
+  color: #c7c1ff;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(124, 108, 255, 0.1);
+  border: 1px solid rgba(124, 108, 255, 0.22);
+}
+
+.journey__link:hover {
+  background: rgba(124, 108, 255, 0.2);
+}
+
 @media (max-width: 560px) {
   .journey__heading h2 {
     font-size: 36px;

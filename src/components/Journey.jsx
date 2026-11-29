@@ -1,4 +1,5 @@
 import "./Journey.css";
+import tisfPhoto from "../assets/journey/tisf-2019.jpg";
 
 const STEPS = [
   {
@@ -18,10 +19,22 @@ const STEPS = [
   },
   {
     period: "2019",
-    title: "4th Place · Taiwan International Science Fair (TISF)",
-    place: "International science competition",
-    text: "Team project “Turn-On: Free Food and Renewable Energy”, which turned food waste into renewable energy.",
-    tags: ["Research", "Teamwork", "Sustainability"],
+    title: "4th Award · Taiwan International Science Fair (TISF)",
+    place: "National Taiwan Science Education Center (NTSEC) · representing ATAST, Tunisia",
+    text: "With my teammate Yassine Ben Said, I presented “Turn-On: Free Food and Renewable Energy”, a project that turns food waste into renewable energy. The project won the Fourth Award.",
+    tags: ["Research", "Renewable Energy", "Teamwork"],
+    image: {
+      src: tisfPhoto,
+      alt: "TISF 2019 award ceremony on stage in Taiwan",
+    },
+    link: { href: "/certificates/tisf-2019-award.jpg", label: "View award certificate" },
+  },
+  {
+    period: "2016 – 2018",
+    title: "Science & Technology Camps · ATAST",
+    place: "Tunisian Association for the Future of Science and Technology",
+    text: "Took part in the National Science and Technology Camps (STC 2017 and STC 2018) and the ATAST summer program 2018, working on hands-on science and technology projects. Through ATAST, our team went on to represent Tunisia at TISF 2019.",
+    tags: ["STEM", "Science Camps", "Tunisia"],
   },
 ];
 
@@ -30,7 +43,7 @@ export default function Journey() {
     <section className="journey" id="journey">
       <div className="journey__heading">
         <h2>Education & Journey</h2>
-        <p>From competitions to research on AI and human-robot interaction.</p>
+        <p>From science camps in Tunisia to research on AI and human-robot interaction.</p>
       </div>
 
       <ol className="journey__list">
@@ -55,6 +68,21 @@ export default function Journey() {
                   <span key={t}>{t}</span>
                 ))}
               </div>
+              {s.image ? (
+                <figure className="journey__photo">
+                  <img src={s.image.src} alt={s.image.alt} loading="lazy" />
+                </figure>
+              ) : null}
+              {s.link ? (
+                <a
+                  className="journey__link"
+                  href={s.link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {s.link.label} ↗
+                </a>
+              ) : null}
             </div>
           </li>
         ))}
