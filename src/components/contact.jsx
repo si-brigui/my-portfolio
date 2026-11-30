@@ -1,28 +1,27 @@
 import "./contact.css";
 import { useState } from "react";
+import { useLang } from "../i18n";
 
 const EMAIL = "briguimed.radhi@gmail.com";
-
-const LINKS = [
-  { label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
-  {
-    label: "LinkedIn",
-    value: "mohamed-radhi-brigui",
-    href: "https://www.linkedin.com/in/mohamed-radhi-brigui-169588332",
-  },
-  {
-    label: "GitHub",
-    value: "si-brigui",
-    href: "https://github.com/si-brigui",
-  },
-];
 
 function encode(data) {
   return new URLSearchParams(data).toString();
 }
 
 export default function Contact() {
+  const { t, cvUrl } = useLang();
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+
+  const links = [
+    { label: t("contact.email"), value: EMAIL, href: `mailto:${EMAIL}` },
+    {
+      label: "LinkedIn",
+      value: "mohamed-radhi-brigui",
+      href: "https://www.linkedin.com/in/mohamed-radhi-brigui-169588332",
+    },
+    { label: "GitHub", value: "si-brigui", href: "https://github.com/si-brigui" },
+    { label: t("contact.cv"), value: t("contact.cvValue"), href: cvUrl, download: true },
+  ];
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -47,21 +46,19 @@ export default function Contact() {
   return (
     <section className="contact" id="contact">
       <div className="contact__heading">
-        <h2>Let’s Connect</h2>
-        <p>
-          Open to research assistant (HiWi) roles, working student positions and
-          collaborations in AI and human-AI interaction.
-        </p>
+        <h2>{t("contact.title")}</h2>
+        <p>{t("contact.sub")}</p>
       </div>
 
       <div className="contact__layout">
         <ul className="contact__links">
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <li key={l.label}>
               <a
                 href={l.href}
                 target={l.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
+                download={l.download || undefined}
               >
                 <span className="contact__label">{l.label}</span>
                 <span className="contact__value">{l.value}</span>
@@ -85,27 +82,31 @@ export default function Contact() {
             </label>
           </p>
 
-          <input type="text" name="name" placeholder="Your Name" required />
-          <input type="email" name="email" placeholder="Your Email" required />
+          <label className="sr-only" htmlFor="c-name">{t("contact.name")}</label>
+          <input id="c-name" type="text" name="name" placeholder={t("contact.name")} required />
+          <label className="sr-only" htmlFor="c-email">{t("contact.yourEmail")}</label>
+          <input id="c-email" type="email" name="email" placeholder={t("contact.yourEmail")} required />
+          <label className="sr-only" htmlFor="c-msg">{t("contact.message")}</label>
           <textarea
+            id="c-msg"
             name="message"
-            placeholder="Your Message"
+            placeholder={t("contact.message")}
             rows="5"
             required
           ></textarea>
 
           <button type="submit" disabled={status === "sending"}>
-            {status === "sending" ? "Sending…" : "Send Message"}
+            {status === "sending" ? t("contact.sending") : t("contact.send")}
           </button>
 
           {status === "sent" ? (
             <p className="contact__status is-ok" role="status">
-              Thanks! Your message was sent.
+              {t("contact.sent")}
             </p>
           ) : null}
           {status === "error" ? (
             <p className="contact__status is-error" role="alert">
-              Something went wrong. Please email me directly at {EMAIL}.
+              {t("contact.error", { email: EMAIL })}
             </p>
           ) : null}
         </form>

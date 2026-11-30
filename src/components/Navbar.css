@@ -117,3 +117,33 @@
     display: none;
   }
 }
+
+/* Language switch */
+.lang {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.lang button {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lang button:hover {
+  color: #fff;
+}
+
+.lang button.is-active {
+  background: linear-gradient(135deg, #7c6cff, #5a4dff);
+  color: #fff;
+}

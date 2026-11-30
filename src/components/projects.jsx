@@ -2,61 +2,53 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "./projects.css";
 import { THESIS, PROJECTS, FEATURED_PROJECT_IDS } from "../data/projects";
+import { useLang } from "../i18n";
 
-const TABS = [
-  { key: "all", label: "All" },
-  { key: "research", label: "AI & Research" },
-  { key: "university", label: "University" },
-  { key: "web", label: "Web" },
-  { key: "course", label: "Course" },
-];
+const TABS = ["all", "research", "university", "web", "course"];
 
 function ThesisCard() {
+  const { t, p } = useLang();
   return (
     <article className="thesis">
       <figure className="thesis__art">
-        <img
-          src={THESIS.photo}
-          alt="Mohamed Radhi Brigui presenting his Bachelor thesis at TU Dortmund"
-          loading="lazy"
-        />
-        <figcaption>Thesis defense · September 2026</figcaption>
+        <img src={THESIS.photo} alt={t("thesis.photoAlt")} loading="lazy" />
+        <figcaption>{t("thesis.caption")}</figcaption>
       </figure>
 
       <div className="thesis__body">
         <div className="thesis__labels">
-          <span className="thesis__featured">Featured research</span>
-          <span className="project-card__badge">{THESIS.badge}</span>
+          <span className="thesis__featured">{t("thesis.featured")}</span>
+          <span className="project-card__badge">{p(THESIS.badge)}</span>
         </div>
-        <h3 className="thesis__title">{THESIS.title}</h3>
-        <p className="thesis__place">{THESIS.place}</p>
-        <p className="thesis__desc">{THESIS.description}</p>
+        <h3 className="thesis__title">{p(THESIS.title)}</h3>
+        <p className="thesis__place">{p(THESIS.place)}</p>
+        <p className="thesis__desc">{p(THESIS.description)}</p>
 
         <div className="thesis__group">
-          <span className="thesis__groupLabel">Tech</span>
+          <span className="thesis__groupLabel">{t("thesis.tech")}</span>
           <div className="project-card__tech">
-            {THESIS.tech.map((t) => (
-              <span key={t} className="project-card__chip">
-                {t}
+            {THESIS.tech.map((x) => (
+              <span key={p(x)} className="project-card__chip">
+                {p(x)}
               </span>
             ))}
           </div>
         </div>
         <div className="thesis__group">
-          <span className="thesis__groupLabel">Areas</span>
+          <span className="thesis__groupLabel">{t("thesis.areas")}</span>
           <div className="project-card__tech">
-            {THESIS.areas.map((t) => (
-              <span key={t} className="project-card__chip is-accent">
-                {t}
+            {THESIS.areas.map((x) => (
+              <span key={p(x)} className="project-card__chip is-accent">
+                {p(x)}
               </span>
             ))}
           </div>
         </div>
 
         <div className="thesis__footer">
-          <p className="thesis__note">{THESIS.note}</p>
+          <p className="thesis__note">{p(THESIS.note)}</p>
           <Link className="more-link" to="/research">
-            Read more about the thesis →
+            {t("thesis.more")}
           </Link>
         </div>
       </div>
@@ -64,39 +56,41 @@ function ThesisCard() {
   );
 }
 
-function ProjectCard({ p }) {
+function ProjectCard({ item }) {
+  const { p } = useLang();
+  const title = p(item.title);
   return (
     <article className="project-card">
       <div className="project-card__imageWrap">
-        {p.image ? (
+        {item.image ? (
           <img
             className="project-card__img"
-            src={p.image}
-            alt={p.title}
+            src={item.image}
+            alt={title}
             loading="lazy"
           />
         ) : (
           <div
-            className={`project-card__cover tone-${p.cover.tone}`}
+            className={`project-card__cover tone-${item.cover.tone}`}
             aria-hidden="true"
           >
-            <span>{p.cover.label}</span>
+            <span>{item.cover.label}</span>
           </div>
         )}
       </div>
 
       <div className="project-card__body">
         <div className="project-card__top">
-          <h3 className="project-card__title">{p.title}</h3>
-          <span className="project-card__badge">{p.badge}</span>
+          <h3 className="project-card__title">{title}</h3>
+          <span className="project-card__badge">{p(item.badge)}</span>
         </div>
 
-        <p className="project-card__desc">{p.description}</p>
+        <p className="project-card__desc">{p(item.description)}</p>
 
         <div className="project-card__tech">
-          {p.tech.map((tag) => (
-            <span key={tag} className="project-card__chip">
-              {tag}
+          {item.tech.map((tag) => (
+            <span key={p(tag)} className="project-card__chip">
+              {p(tag)}
             </span>
           ))}
         </div>
@@ -110,16 +104,17 @@ function ProjectCard({ p }) {
  * Otherwise the full list with filter tabs.
  */
 export default function Projects({ featured = false }) {
+  const { t } = useLang();
   const [activeTab, setActiveTab] = useState("all");
 
   const filtered = useMemo(() => {
     if (featured) {
       return FEATURED_PROJECT_IDS.map((id) =>
-        PROJECTS.find((p) => p.id === id)
+        PROJECTS.find((x) => x.id === id)
       ).filter(Boolean);
     }
     if (activeTab === "all") return PROJECTS;
-    return PROJECTS.filter((p) => p.category === activeTab);
+    return PROJECTS.filter((x) => x.category === activeTab);
   }, [activeTab, featured]);
 
   const showThesis =
@@ -130,32 +125,28 @@ export default function Projects({ featured = false }) {
   return (
     <section className="projects" id="projects">
       <div className="projects__heading">
-        <HeadingTag>{featured ? "Featured Projects" : "All Projects"}</HeadingTag>
-        <p>
-          {featured
-            ? "My thesis on conversational AI and a few university projects I'm proud of."
-            : "Research on conversational AI, university software projects, and web apps I built along the way."}
-        </p>
+        <HeadingTag>
+          {featured ? t("projects.featuredTitle") : t("projects.allTitle")}
+        </HeadingTag>
+        <p>{featured ? t("projects.featuredSub") : t("projects.allSub")}</p>
       </div>
 
       {!featured ? (
         <div
           className="projects__tabs"
           role="tablist"
-          aria-label="Project tabs"
+          aria-label={t("projects.tabs")}
         >
-          {TABS.map((t) => (
+          {TABS.map((key) => (
             <button
-              key={t.key}
-              className={`projects__tab ${
-                activeTab === t.key ? "is-active" : ""
-              }`}
-              onClick={() => setActiveTab(t.key)}
+              key={key}
+              className={`projects__tab ${activeTab === key ? "is-active" : ""}`}
+              onClick={() => setActiveTab(key)}
               type="button"
               role="tab"
-              aria-selected={activeTab === t.key}
+              aria-selected={activeTab === key}
             >
-              {t.label}
+              {t(`projects.tab.${key}`)}
             </button>
           ))}
         </div>
@@ -165,8 +156,8 @@ export default function Projects({ featured = false }) {
 
       {filtered.length > 0 ? (
         <div className="projects__grid">
-          {filtered.map((p) => (
-            <ProjectCard key={p.id} p={p} />
+          {filtered.map((item) => (
+            <ProjectCard key={item.id} item={item} />
           ))}
         </div>
       ) : null}
@@ -174,7 +165,7 @@ export default function Projects({ featured = false }) {
       {featured ? (
         <div className="section-more">
           <Link className="more-btn" to="/projects">
-            See all {PROJECTS.length + 1} projects →
+            {t("projects.seeAll", { n: PROJECTS.length + 1 })}
           </Link>
         </div>
       ) : null}

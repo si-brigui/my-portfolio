@@ -2,13 +2,15 @@ import "./certificates.css";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CERT_FILTERS, CERTIFICATES } from "../data/certificates";
+import { useLang } from "../i18n";
 
 function CertCard({ c }) {
+  const { t, month } = useLang();
   return (
     <article className={`cert-card ${c.featured ? "is-featured" : ""}`}>
       <div className="cert-card__top">
         <span className="cert-card__issuer">{c.issuer}</span>
-        {c.featured ? <span className="cert-card__new">New</span> : null}
+        {c.featured ? <span className="cert-card__new">{t("certs.new")}</span> : null}
       </div>
 
       <h3>{c.title}</h3>
@@ -22,14 +24,14 @@ function CertCard({ c }) {
       </div>
 
       <div className="cert-card__footer">
-        <span className="cert-card__date">{c.date}</span>
+        <span className="cert-card__date">{month(c.month)}</span>
         <a
           className="cert-card__link"
           href={c.link}
           target="_blank"
           rel="noreferrer"
         >
-          Verify ↗
+          {t("certs.verify")}
         </a>
       </div>
     </article>
@@ -41,6 +43,7 @@ function CertCard({ c }) {
  * Otherwise every certificate with topic filters.
  */
 export default function Certificates({ featured = false }) {
+  const { t, p } = useLang();
   const [filter, setFilter] = useState("all");
 
   const visible = featured
@@ -54,12 +57,10 @@ export default function Certificates({ featured = false }) {
   return (
     <section className="certificates" id="certificates">
       <div className="certificates__heading">
-        <HeadingTag>{featured ? "Latest Certificates" : "Certificates"}</HeadingTag>
-        <p>
-          {featured
-            ? "Most recently on LLM engineering and evaluating AI agents."
-            : "Courses I completed alongside my studies, grouped by topic. Every certificate can be verified."}
-        </p>
+        <HeadingTag>
+          {featured ? t("certs.featuredTitle") : t("certs.allTitle")}
+        </HeadingTag>
+        <p>{featured ? t("certs.featuredSub") : t("certs.allSub")}</p>
       </div>
 
       {!featured ? (
@@ -71,7 +72,7 @@ export default function Certificates({ featured = false }) {
               onClick={() => setFilter(f.key)}
               type="button"
             >
-              {f.label}
+              {p(f.label)}
             </button>
           ))}
         </div>
@@ -86,7 +87,7 @@ export default function Certificates({ featured = false }) {
       {featured ? (
         <div className="section-more">
           <Link className="more-btn" to="/certificates">
-            See all {CERTIFICATES.length} certificates →
+            {t("certs.seeAll", { n: CERTIFICATES.length })}
           </Link>
         </div>
       ) : null}

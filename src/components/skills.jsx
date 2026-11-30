@@ -1,39 +1,40 @@
 import "./skills.css";
+import { useLang } from "../i18n";
 
 const GROUPS = [
   {
-    title: "AI & LLMs",
+    title: { en: "AI & LLMs", de: "KI & LLMs" },
     accent: true,
     items: [
-      "LLM pipelines",
+      { en: "LLM pipelines", de: "LLM-Pipelines" },
       "Prompt engineering",
       "OpenAI API",
-      "Whisper (speech-to-text)",
+      { en: "Whisper (speech-to-text)", de: "Whisper (Spracherkennung)" },
       "Streamlit",
-      "Evaluating AI agents",
-      "Machine learning fundamentals",
+      { en: "Evaluating AI agents", de: "Evaluation von KI-Agenten" },
+      { en: "Machine learning fundamentals", de: "Machine-Learning-Grundlagen" },
     ],
   },
   {
-    title: "Research & HCI",
+    title: { en: "Research & HCI", de: "Forschung & HCI" },
     accent: true,
     items: [
-      "User studies",
-      "Human-robot interaction",
-      "Experimental evaluation",
-      "Scientific writing (LaTeX)",
+      { en: "User studies", de: "Nutzerstudien" },
+      { en: "Human-robot interaction", de: "Mensch-Roboter-Interaktion" },
+      { en: "Experimental evaluation", de: "Experimentelle Evaluation" },
+      { en: "Scientific writing (LaTeX)", de: "Wissenschaftliches Schreiben (LaTeX)" },
     ],
   },
   {
-    title: "Languages",
+    title: { en: "Languages", de: "Programmiersprachen" },
     items: ["Python", "Java", "Kotlin", "C++", "JavaScript", "PHP", "SQL"],
   },
   {
-    title: "Web",
+    title: { en: "Web", de: "Web" },
     items: ["React", "Vite", "Tailwind CSS", "HTML & CSS", "REST APIs"],
   },
   {
-    title: "Data & Tools",
+    title: { en: "Data & Tools", de: "Daten & Tools" },
     items: [
       "Git & GitHub",
       "Jupyter",
@@ -44,31 +45,35 @@ const GROUPS = [
     ],
   },
   {
-    title: "Ways of working",
-    items: ["Agile & Scrum", "Code reviews", "Teamwork", "Problem solving"],
+    title: { en: "Ways of working", de: "Arbeitsweise" },
+    items: [
+      { en: "Agile & Scrum", de: "Agil & Scrum" },
+      "Code reviews",
+      { en: "Teamwork", de: "Teamarbeit" },
+      { en: "Problem solving", de: "Problemlösung" },
+    ],
   },
 ];
 
 export default function Skills() {
+  const { t, p } = useLang();
   return (
     <section id="skills" className="skills">
       <div className="skills__heading">
-        <h2>Skills</h2>
-        <p>
-          From LLM pipelines and user studies to Kotlin, Java and React.
-        </p>
+        <h2>{t("skills.title")}</h2>
+        <p>{t("skills.sub")}</p>
       </div>
 
       <div className="skills__grid">
         {GROUPS.map((g) => (
           <div
-            key={g.title}
+            key={g.title.en}
             className={`skills__group ${g.accent ? "is-accent" : ""}`}
           >
-            <h3>{g.title}</h3>
+            <h3>{p(g.title)}</h3>
             <ul>
               {g.items.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={p(item)}>{p(item)}</li>
               ))}
             </ul>
           </div>

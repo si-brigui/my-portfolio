@@ -1,23 +1,23 @@
 import "./Navbar.css";
 import { Link, NavLink } from "react-router-dom";
+import { useLang } from "../i18n";
 
 const LINKS = [
-  { to: "/", label: "Home", end: true },
-  { to: "/projects", label: "Projects" },
-  { to: "/research", label: "Research" },
-  { to: "/certificates", label: "Certificates" },
-  { to: "/about", label: "About" },
+  { to: "/", key: "nav.home", end: true },
+  { to: "/projects", key: "nav.projects" },
+  { to: "/research", key: "nav.research" },
+  { to: "/certificates", key: "nav.certificates" },
 ];
 
 export default function Navbar() {
+  const { t, lang, setLang } = useLang();
+
   return (
     <header className="nav">
       <div className="nav__inner">
-        {/* Logo */}
         <Link className="nav__logo" to="/">
           M. Brigui
         </Link>
-
 
         <nav className="nav__links">
           {LINKS.map((l) => (
@@ -27,16 +27,14 @@ export default function Navbar() {
               end={l.end}
               className={({ isActive }) => (isActive ? "is-active" : "")}
             >
-              {l.label}
+              {t(l.key)}
             </NavLink>
           ))}
+          <Link to="/#contact">{t("nav.contact")}</Link>
         </nav>
 
-        {/* Right side */}
         <div className="nav__right">
-          {/* Social icons */}
           <div className="nav__icons">
-            {/* LinkedIn */}
             <a
               className="iconBtn"
               href="https://www.linkedin.com/in/mohamed-radhi-brigui-169588332"
@@ -48,8 +46,6 @@ export default function Navbar() {
                 <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v16H0zM7.5 8h4.8v2.2h.07c.67-1.27 2.3-2.6 4.73-2.6 5.05 0 5.98 3.32 5.98 7.64V24h-5v-7.7c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.07V24h-5z" />
               </svg>
             </a>
-
-            {/* GitHub */}
             <a
               className="iconBtn"
               href="https://github.com/si-brigui"
@@ -63,10 +59,19 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* CTA */}
-          <Link className="nav__cta" to="/#contact">
-            Let&apos;s Connect
-          </Link>
+          <div className="lang" role="group" aria-label={t("nav.langLabel")}>
+            {["en", "de"].map((l) => (
+              <button
+                key={l}
+                type="button"
+                className={lang === l ? "is-active" : ""}
+                aria-pressed={lang === l}
+                onClick={() => setLang(l)}
+              >
+                {l.toUpperCase()}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </header>

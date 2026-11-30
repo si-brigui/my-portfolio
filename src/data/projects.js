@@ -13,24 +13,43 @@ import phpLoginImg from "../assets/projects/php-login.jpeg";
 import defensePhoto from "../assets/photos/defense-front.jpg";
 import defenseSide from "../assets/photos/defense-side.jpg";
 
+
 export const THESIS = {
   photo: defensePhoto,
   photoSide: defenseSide,
-  title: "Conversational Control for a Domestic Cleaning Robot",
-  badge: "Bachelor Thesis · 2026",
-  place: "Chair of Human-AI Interaction, TU Dortmund · Supervised by Prof. Dr. Sven Mayer",
-  description:
-    "A voice-based interaction system that lets people control a cleaning robot in natural language. An LLM pipeline extracts the task (what, where, when) from speech. When information is missing or ambiguous, the robot asks back instead of guessing. Evaluated through a large-scale scenario benchmark and a user study.",
+  title: {
+    en: "Conversational Control for a Domestic Cleaning Robot",
+    de: "Sprachsteuerung für einen Haushalts-Reinigungsroboter",
+  },
+  badge: { en: "Bachelor Thesis · 2026", de: "Bachelorarbeit · 2026" },
+  place: {
+    en: "Chair of Human-AI Interaction, TU Dortmund · Supervised by Prof. Dr. Sven Mayer",
+    de: "Lehrstuhl für Human-AI Interaction, TU Dortmund · Betreut von Prof. Dr. Sven Mayer",
+  },
+  description: {
+    en: "A voice-based interaction system that lets people control a cleaning robot in natural language. An LLM pipeline extracts the task (what, where, when) from speech. When information is missing or ambiguous, the robot asks back instead of guessing. Evaluated through a large-scale scenario benchmark and a user study.",
+    de: "Ein sprachbasiertes Interaktionssystem, mit dem Menschen einen Reinigungsroboter in natürlicher Sprache steuern. Eine LLM-Pipeline extrahiert die Aufgabe (was, wo, wann) aus der Sprache. Fehlen Angaben oder sind sie mehrdeutig, fragt der Roboter nach, statt zu raten. Evaluiert mit einem großen Szenario-Benchmark und einer Nutzerstudie.",
+  },
   tech: [
     "LLMs",
-    "Whisper (speech-to-text)",
+    { en: "Whisper (speech-to-text)", de: "Whisper (Spracherkennung)" },
     "Prompt engineering",
     "iRobot Create 3",
     "Python",
   ],
-  areas: ["Human-Robot Interaction", "NLP", "Human-in-the-Loop AI"],
-  note: "Code and detailed results are not public yet.",
+  areas: [
+    { en: "Human-Robot Interaction", de: "Mensch-Roboter-Interaktion" },
+    "NLP",
+    "Human-in-the-Loop AI",
+  ],
+  note: {
+    en: "Code and detailed results are not public yet.",
+    de: "Code und detaillierte Ergebnisse sind noch nicht öffentlich.",
+  },
 };
+
+const STUDENT = { en: "Student Project", de: "Eigenes Projekt" };
+const COURSE = { en: "Course Project", de: "Kursprojekt" };
 
 export const PROJECTS = [
   /* ===== University ===== */
@@ -40,161 +59,192 @@ export const PROJECTS = [
     badge: "SoPra · Team",
     category: "university",
     cover: { label: "Blokus", tone: "violet" },
-    description:
-      "Strategy board game built in a team with agile methods: full game rules, AI opponents and multiplayer mode. Git workflow with regular code reviews.",
-    tech: ["Kotlin", "Game AI", "Multiplayer", "Scrum"],
+    description: {
+      en: "Strategy board game built in a team with agile methods: full game rules, AI opponents and multiplayer mode. Git workflow with regular code reviews.",
+      de: "Strategiespiel im Team mit agilen Methoden: vollständige Spielregeln, KI-Gegner und Mehrspielermodus. Git-Workflow mit regelmäßigen Code-Reviews.",
+    },
+    tech: ["Kotlin", { en: "Game AI", de: "Spiel-KI" }, "Multiplayer", "Scrum"],
   },
   {
     id: "schiebepoker",
     title: "Schiebepoker",
-    badge: "SoPra · Solo",
+    badge: { en: "SoPra · Solo", de: "SoPra · Einzeln" },
     category: "university",
     cover: { label: "Schiebepoker", tone: "blue" },
-    description:
-      "Complete card game built on my own as a solo project: game logic, user interface and state management.",
-    tech: ["Kotlin", "OOP", "Game Logic", "UI"],
+    description: {
+      en: "Complete card game built on my own as a solo project: game logic, user interface and state management.",
+      de: "Vollständiges Kartenspiel als Einzelprojekt: Spiellogik, Benutzeroberfläche und Zustandsverwaltung.",
+    },
+    tech: ["Kotlin", "OOP", { en: "Game Logic", de: "Spiellogik" }, "UI"],
   },
   {
     id: "scientific-computing",
-    title: "B-Tree Performance Optimization",
+    title: { en: "B-Tree Performance Optimization", de: "B-Baum-Performance-Optimierung" },
     badge: "Fachprojekt",
     category: "university",
     cover: { label: "SIMD · B-Tree", tone: "teal" },
-    description:
-      "Analyzed and optimized B-tree performance using parallelization, SIMD, prefetching and branch prediction. Built microbenchmarks and presented the results with visualized performance metrics.",
-    tech: ["SIMD", "Parallelization", "Benchmarking", "Performance"],
+    description: {
+      en: "Analyzed and optimized B-tree performance using parallelization, SIMD, prefetching and branch prediction. Built microbenchmarks and presented the results with visualized performance metrics.",
+      de: "B-Baum-Performance mit Parallelisierung, SIMD, Prefetching und Branch Prediction analysiert und optimiert. Microbenchmarks entwickelt und die Ergebnisse mit visualisierten Metriken präsentiert.",
+    },
+    tech: ["SIMD", { en: "Parallelization", de: "Parallelisierung" }, "Benchmarking", "Performance"],
   },
   {
     id: "hapra",
-    title: "Hardware Lab (HaPra)",
-    badge: "Lab Course",
+    title: { en: "Hardware Lab (HaPra)", de: "Hardware-Praktikum (HaPra)" },
+    badge: { en: "Lab Course", de: "Praktikum" },
     category: "university",
     cover: { label: "VHDL · FPGA", tone: "amber" },
-    description:
-      "Designed and simulated VHDL circuits, developed embedded systems and optimized FPGA hardware.",
-    tech: ["VHDL", "FPGA", "Embedded Systems"],
+    description: {
+      en: "Designed and simulated VHDL circuits, developed embedded systems and optimized FPGA hardware.",
+      de: "VHDL-Schaltungen entworfen und simuliert, eingebettete Systeme entwickelt und FPGA-Hardware optimiert.",
+    },
+    tech: ["VHDL", "FPGA", { en: "Embedded Systems", de: "Eingebettete Systeme" }],
   },
 
+  /* ===== Web ===== */
   {
     id: "coffee-paradise",
     title: "Coffee Paradise Website",
-    badge: "Student Project",
+    badge: STUDENT,
     category: "web",
     image: coffeeParadiseImg,
-    description:
-      "Responsive coffee shop website with sections for menu, testimonials, gallery, and a contact form.",
+    description: {
+      en: "Responsive coffee shop website with sections for menu, testimonials, gallery, and a contact form.",
+      de: "Responsive Website für ein Café mit Speisekarte, Kundenstimmen, Galerie und Kontaktformular.",
+    },
     tech: ["HTML", "CSS", "JavaScript"],
   },
   {
     id: "omnifood",
     title: "Omnifood Website",
-    badge: "Course Project",
+    badge: COURSE,
     category: "course",
     image: omnifoodImg,
-    description:
-      "Responsive marketing website for an AI food subscription service with JavaScript interactivity (Jonas Schmedtmann course).",
+    description: {
+      en: "Responsive marketing website for an AI food subscription service with JavaScript interactivity (Jonas Schmedtmann course).",
+      de: "Responsive Marketing-Website für einen KI-Essensabo-Dienst mit JavaScript-Interaktivität (Kurs von Jonas Schmedtmann).",
+    },
     tech: ["HTML", "CSS", "JavaScript"],
   },
   {
     id: "classy-weather",
     title: "Classy Weather",
-    badge: "Course Project",
+    badge: COURSE,
     category: "course",
     image: classyWeatherImg,
-    description:
-      "Class-based React weather app using Open-Meteo API. Search any city and view a clean 7-day forecast.",
+    description: {
+      en: "Class-based React weather app using Open-Meteo API. Search any city and view a clean 7-day forecast.",
+      de: "Wetter-App mit React-Klassenkomponenten und der Open-Meteo-API. Beliebige Stadt suchen und eine 7-Tage-Vorhersage sehen.",
+    },
     tech: ["React (Class)", "CSS", "API"],
   },
   {
     id: "text-summarizer",
     title: "Text Summarizer",
-    badge: "Student Project",
+    badge: STUDENT,
     category: "web",
     image: textSummarizerImg,
-    description:
-      "Web app that summarizes text into concise output. Supports direct input, uploading text files, and downloading/sharing the summary.",
+    description: {
+      en: "Web app that summarizes text into concise output. Supports direct input, uploading text files, and downloading/sharing the summary.",
+      de: "Web-App, die Texte kurz zusammenfasst. Mit direkter Eingabe, Upload von Textdateien sowie Download und Teilen der Zusammenfassung.",
+    },
     tech: ["HTML", "CSS", "JavaScript"],
   },
   {
     id: "trip-checklist",
-    title: "Trip Checklist App",
-    badge: "Course Project",
+    title: { en: "Trip Checklist App", de: "Reise-Checkliste" },
+    badge: COURSE,
     category: "course",
     image: tripChecklistImg,
-    description:
-      "React checklist app for packing items, tracking progress, and staying organized (course-based learning project).",
+    description: {
+      en: "React checklist app for packing items, tracking progress, and staying organized (course-based learning project).",
+      de: "React-Checkliste zum Packen: Gegenstände abhaken, Fortschritt verfolgen und organisiert bleiben (Lernprojekt aus einem Kurs).",
+    },
     tech: ["React", "CSS"],
   },
   {
     id: "image-search",
-    title: "Image Search Engine",
-    badge: "Student Project",
+    title: { en: "Image Search Engine", de: "Bildersuche" },
+    badge: STUDENT,
     category: "web",
     image: imageSearchImg,
-    description:
-      "Image search engine powered by the Unsplash API with a responsive masonry-style layout.",
+    description: {
+      en: "Image search engine powered by the Unsplash API with a responsive masonry-style layout.",
+      de: "Bildersuche mit der Unsplash-API und responsivem Masonry-Layout.",
+    },
     tech: ["HTML", "CSS", "JavaScript", "API"],
   },
   {
     id: "react-quiz",
     title: "React Quiz",
-    badge: "Course Project",
+    badge: COURSE,
     category: "course",
     image: reactQuizImg,
-    description:
-      "Quiz app with timer, progress bar, score tracking, and saved high score.",
+    description: {
+      en: "Quiz app with timer, progress bar, score tracking, and saved high score.",
+      de: "Quiz-App mit Timer, Fortschrittsbalken, Punktestand und gespeichertem Highscore.",
+    },
     tech: ["React", "JavaScript"],
   },
   {
     id: "daily-planner",
-    title: "Daily Planner",
-    badge: "Student Project",
+    title: { en: "Daily Planner", de: "Tagesplaner" },
+    badge: STUDENT,
     category: "web",
     image: dailyPlannerImg,
-    description:
-      "Minimal daily task planner with CRUD, filters (all/open/done), and LocalStorage persistence.",
+    description: {
+      en: "Minimal daily task planner with CRUD, filters (all/open/done), and LocalStorage persistence.",
+      de: "Schlanker Tagesplaner mit CRUD, Filtern (alle/offen/erledigt) und Speicherung im LocalStorage.",
+    },
     tech: ["React", "Vite", "Tailwind"],
   },
-
   {
     id: "eat-n-split",
     title: "Split Bill App (Eat-N-Split)",
-    badge: "Course Project",
+    badge: COURSE,
     category: "course",
     image: eatNSplitImg,
-    description:
-      "React app to split bills with friends and track balances (who owes whom). Built to practice core React fundamentals.",
+    description: {
+      en: "React app to split bills with friends and track balances (who owes whom). Built to practice core React fundamentals.",
+      de: "React-App zum Aufteilen von Rechnungen mit Freunden und zum Verfolgen der Salden (wer schuldet wem). Zum Üben der React-Grundlagen.",
+    },
     tech: ["React", "CSS"],
   },
-
   {
     id: "guess-my-number",
     title: "Guess My Number!",
-    badge: "Course Project",
+    badge: COURSE,
     category: "course",
     image: guessMyNumberImg,
-    description:
-      "Tiny browser game: guess a secret number (1–20), get feedback (too high/low), score tracking, and session high score.",
+    description: {
+      en: "Tiny browser game: guess a secret number (1–20), get feedback (too high/low), score tracking, and session high score.",
+      de: "Kleines Browserspiel: geheime Zahl (1–20) erraten, Hinweise (zu hoch/zu niedrig), Punktestand und Highscore.",
+    },
     tech: ["HTML", "CSS", "JavaScript"],
   },
   {
     id: "expense-tracker",
-    title: "Expense Tracker",
-    badge: "Student Project",
+    title: { en: "Expense Tracker", de: "Ausgaben-Tracker" },
+    badge: STUDENT,
     category: "web",
     image: expenseTrackerImg,
-    description:
-      "Set a monthly budget, add/edit/delete expenses, track totals, toggle light/dark mode, and persist data in LocalStorage.",
+    description: {
+      en: "Set a monthly budget, add/edit/delete expenses, track totals, toggle light/dark mode, and persist data in LocalStorage.",
+      de: "Monatsbudget festlegen, Ausgaben anlegen, bearbeiten und löschen, Summen verfolgen, Hell-/Dunkelmodus und Speicherung im LocalStorage.",
+    },
     tech: ["HTML", "CSS", "JavaScript", "LocalStorage"],
   },
   {
     id: "php-login-register",
-    title: "PHP Login & Register (User/Admin)",
-    badge: "Student Project",
+    title: { en: "PHP Login & Register (User/Admin)", de: "PHP-Login & Registrierung (User/Admin)" },
+    badge: STUDENT,
     category: "web",
     image: phpLoginImg,
-    description:
-      "Minimal PHP authentication starter with user/admin roles, secure password hashing, sessions, and clean redirects.",
+    description: {
+      en: "Minimal PHP authentication starter with user/admin roles, secure password hashing, sessions, and clean redirects.",
+      de: "Schlankes PHP-Authentifizierungsgerüst mit User-/Admin-Rollen, sicherem Passwort-Hashing, Sessions und sauberen Weiterleitungen.",
+    },
     tech: ["PHP", "MySQL", "MySQLi", "Auth", "Sessions"],
   },
 ];

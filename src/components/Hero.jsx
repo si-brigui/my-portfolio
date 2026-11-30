@@ -1,10 +1,12 @@
 import "./Hero.css";
 import { Link } from "react-router-dom";
 import portrait from "../assets/photos/graduation.jpg";
-
-const FOCUS = ["LLMs", "Robotics", "Human-Robot Interaction"];
+import { useLang } from "../i18n";
 
 export default function Hero() {
+  const { t, cvUrl } = useLang();
+  const focus = [t("hero.focus1"), t("hero.focus2"), t("hero.focus3")];
+
   return (
     <section id="home" className="hero">
       {/* background layers */}
@@ -17,38 +19,31 @@ export default function Hero() {
         <div className="hero__content">
           <span className="hero__badge">
             <span className="hero__dot" aria-hidden="true" />
-            M.Sc. Computer Science · TU Braunschweig
+            {t("hero.badge")}
           </span>
 
           <h1 className="hero__title">
-            Hi! I&apos;m <span className="hero__name">Mohamed Radhi Brigui</span>
+            {t("hero.hi")} <span className="hero__name">Mohamed Radhi Brigui</span>
           </h1>
 
-          <p className="hero__text">
-            I&apos;m a Master&apos;s student in Computer Science at TU
-            Braunschweig, where I pick my courses in Artificial Intelligence
-            and Robotics. For my Bachelor&apos;s thesis at TU Dortmund, I built
-            a voice interface that lets people control a cleaning robot in
-            natural language, using LLMs and speech recognition.
-          </p>
-          <p className="hero__text">
-            I like building AI systems that people understand and trust, and I
-            still enjoy shipping clean web apps with React.
-          </p>
+          <p className="hero__text">{t("hero.p1")}</p>
+          <p className="hero__text">{t("hero.p2")}</p>
 
-          <ul className="hero__focus" aria-label="Focus areas">
-            {FOCUS.map((f) => (
+          <ul className="hero__focus" aria-label={t("hero.focus")}>
+            {focus.map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>
 
           <div className="hero__actions">
             <Link className="hero__btn hero__btn--primary" to="/projects">
-              View my work
+              {t("hero.work")}
             </Link>
-            <a className="hero__link" href="#contact">
-              <span>Let&apos;s Connect</span>
-              <span className="hero__arrow">→</span>
+            <a className="hero__btn hero__btn--ghost" href={cvUrl} download>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" />
+              </svg>
+              {t("hero.cv")}
             </a>
           </div>
         </div>
@@ -57,13 +52,10 @@ export default function Hero() {
         <div className="hero__art">
           <div className="hero__planetGlow" aria-hidden="true" />
           <figure className="hero__photo">
-            <img
-              src={portrait}
-              alt="Mohamed Radhi Brigui at his TU Dortmund graduation, Class of 2026"
-            />
+            <img src={portrait} alt={t("hero.photoAlt")} />
             <figcaption>
               <span className="hero__dot" aria-hidden="true" />
-              B.Sc. Computer Science · TU Dortmund, Class of 2026
+              {t("hero.caption")}
             </figcaption>
           </figure>
         </div>

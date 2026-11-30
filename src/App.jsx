@@ -4,8 +4,10 @@ import {
   Routes,
   Route,
   Outlet,
+  Navigate,
   useLocation,
 } from "react-router-dom";
+import { LangProvider, useLang } from "./i18n";
 import Navbar from "./components/Navbar";
 import Footer from "./components/footer";
 import Hero from "./components/Hero";
@@ -20,12 +22,14 @@ const NAME = "Mohamed Radhi Brigui";
 
 /* Scrolls to #hash targets (also across pages) or to the top on page change,
    and sets the browser tab title. */
-function PageEffects({ title }) {
+function PageEffects({ titleKey }) {
   const { pathname, hash } = useLocation();
+  const { t } = useLang();
+  const title = titleKey ? t(titleKey) : "";
 
   useEffect(() => {
-    document.title = title ? `${title} · ${NAME}` : `${NAME} · AI & Human-AI Interaction`;
-  }, [title]);
+    document.title = titleKey ? `${title} · ${NAME}` : `${NAME} · ${t("title.home")}`;
+  }, [title, titleKey, t]);
 
   useEffect(() => {
     if (hash) {
@@ -58,7 +62,7 @@ function Home() {
     <>
       <PageEffects />
       <Hero />
-      <Journey compact />
+      <Journey />
       <Projects featured />
       <Skills />
       <Certificates featured />
@@ -67,23 +71,24 @@ function Home() {
   );
 }
 
-function Page({ title, children }) {
+function Page({ titleKey, children }) {
   return (
     <>
-      <PageEffects title={title} />
+      <PageEffects titleKey={titleKey} />
       <div className="subpage">{children}</div>
     </>
   );
 }
 
 function NotFound() {
+  const { t } = useLang();
   return (
-    <Page title="Not found">
+    <Page titleKey="title.notFound">
       <section className="notfound">
-        <h1>Page not found</h1>
-        <p>This page doesn’t exist (anymore).</p>
+        <h1>{t("nf.title")}</h1>
+        <p>{t("nf.text")}</p>
         <a className="more-btn" href="/">
-          Go to the home page →
+          {t("nf.home")}
         </a>
       </section>
     </Page>
@@ -92,6 +97,7 @@ function NotFound() {
 
 export default function App() {
   return (
+    <LangProvider>
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
@@ -99,7 +105,7 @@ export default function App() {
           <Route
             path="projects"
             element={
-              <Page title="Projects">
+              <Page titleKey="title.projects">
                 <Projects />
               </Page>
             }
@@ -107,7 +113,7 @@ export default function App() {
           <Route
             path="research"
             element={
-              <Page title="Bachelor Thesis">
+              <Page titleKey="title.research">
                 <ResearchPage />
               </Page>
             }
@@ -115,22 +121,16 @@ export default function App() {
           <Route
             path="certificates"
             element={
-              <Page title="Certificates">
+              <Page titleKey="title.certificates">
                 <Certificates />
               </Page>
             }
           />
-          <Route
-            path="about"
-            element={
-              <Page title="About">
-                <Journey />
-              </Page>
-            }
-          />
+          <Route path="about" element={<Navigate to="/#journey" replace />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>
+    </LangProvider>
   );
 }
