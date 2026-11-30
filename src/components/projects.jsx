@@ -94,6 +94,16 @@ function ProjectCard({ item }) {
             </span>
           ))}
         </div>
+
+        {item.links ? (
+          <div className="project-card__links">
+            {item.links.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
+                {p(l.label)} ↗
+              </a>
+            ))}
+          </div>
+        ) : null}
       </div>
     </article>
   );

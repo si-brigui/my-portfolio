@@ -10,6 +10,7 @@ import eatNSplitImg from "../assets/projects/eat-n-split.jpeg";
 import imageSearchImg from "../assets/projects/image-search.jpeg";
 import reactQuizImg from "../assets/projects/react-quiz.jpeg";
 import phpLoginImg from "../assets/projects/php-login.jpeg";
+import pathPlannerImg from "../assets/projects/path-planner.jpg";
 import defensePhoto from "../assets/photos/defense-front.jpg";
 import defenseSide from "../assets/photos/defense-side.jpg";
 
@@ -52,6 +53,21 @@ const STUDENT = { en: "Student Project", de: "Eigenes Projekt" };
 const COURSE = { en: "Course Project", de: "Kursprojekt" };
 
 export const PROJECTS = [
+  /* ===== AI & Robotics ===== */
+  {
+    id: "path-planner",
+    title: "Path Planning Visualizer",
+    badge: { en: "Robotics · Open Source", de: "Robotik · Open Source" },
+    category: "research",
+    image: pathPlannerImg,
+    description: {
+      en: "Interactive robot path planning: draw walls and mud, move start and goal, and watch A*, Dijkstra, BFS and greedy search plan a route. Planners written from scratch and unit-tested, with live re-planning and a side-by-side comparison.",
+      de: "Interaktive Pfadplanung für Roboter: Wände und Schlamm zeichnen, Start und Ziel verschieben und zusehen, wie A*, Dijkstra, BFS und Greedy-Suche eine Route planen. Planer selbst implementiert und getestet, mit Live-Neuplanung und direktem Vergleich.",
+    },
+    tech: ["React", "Canvas", "A*", "Dijkstra", "Vitest"],
+    links: [{ href: "https://github.com/si-brigui/path-planning-visualizer", label: "GitHub" }],
+  },
+
   /* ===== University ===== */
   {
     id: "blokus",
@@ -249,4 +265,4 @@ export const PROJECTS = [
   },
 ];
 
-export const FEATURED_PROJECT_IDS = ["blokus", "scientific-computing", "schiebepoker"];
+export const FEATURED_PROJECT_IDS = ["path-planner", "blokus", "scientific-computing"];

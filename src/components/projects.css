@@ -209,6 +209,28 @@
   align-items: center;
 }
 
+.project-card__links {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-card__links a {
+  color: #c7c1ff;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(124, 108, 255, 0.1);
+  border: 1px solid rgba(124, 108, 255, 0.22);
+}
+
+.project-card__links a:hover {
+  background: rgba(124, 108, 255, 0.2);
+}
+
 /* ===== Generated covers (projects without screenshots) ===== */
 .project-card__cover {
   width: 100%;
