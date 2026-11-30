@@ -2,7 +2,7 @@ import "./Hero.css";
 import { Link } from "react-router-dom";
 import portrait from "../assets/photos/graduation.jpg";
 
-const FOCUS = ["LLMs", "Human-AI Interaction", "Human-Robot Interaction"];
+const FOCUS = ["LLMs", "Robotics", "Human-Robot Interaction"];
 
 export default function Hero() {
   return (
@@ -26,10 +26,10 @@ export default function Hero() {
 
           <p className="hero__text">
             I&apos;m a Master&apos;s student in Computer Science at TU
-            Braunschweig, focusing on Artificial Intelligence and Human-AI
-            Interaction. For my Bachelor&apos;s thesis at TU Dortmund, I built a
-            voice interface that lets people control a cleaning robot in natural
-            language, using LLMs and speech recognition.
+            Braunschweig, where I pick my courses in Artificial Intelligence
+            and Robotics. For my Bachelor&apos;s thesis at TU Dortmund, I built
+            a voice interface that lets people control a cleaning robot in
+            natural language, using LLMs and speech recognition.
           </p>
           <p className="hero__text">
             I like building AI systems that people understand and trust, and I

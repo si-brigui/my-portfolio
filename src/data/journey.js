@@ -7,8 +7,8 @@ export const STEPS = [
     title: "M.Sc. Computer Science (Informatik)",
     place: "TU Braunschweig · TU9 University",
     current: true,
-    text: "Specializing in Artificial Intelligence and Human-AI Interaction, with the goal of doing research on AI-supported human-robot interaction.",
-    tags: ["Artificial Intelligence", "Human-AI Interaction", "Machine Learning"],
+    text: "I choose my modules in Artificial Intelligence and Robotics, with the goal of doing research on AI-supported human-robot interaction.",
+    tags: ["Artificial Intelligence", "Robotics", "Machine Learning"],
   },
   {
     period: "2023 – 2026",
