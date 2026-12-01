@@ -21,8 +21,8 @@ export const STEPS = [
     title: { en: "B.Sc. Computer Science (Informatik)", de: "B.Sc. Informatik" },
     place: { en: "TU Dortmund University", de: "Technische Universität Dortmund" },
     text: {
-      en: "Thesis: “Conversational Human-in-the-Loop Control for a Domestic Cleaning Robot”. AI-focused electives in Probabilistic Reasoning & Machine Learning, Knowledge Representation, and Efficient Algorithms.",
-      de: "Bachelorarbeit: „Conversational Human-in-the-Loop Control for a Domestic Cleaning Robot“. KI-Wahlmodule in Probabilistic Reasoning & Machine Learning, Wissensrepräsentation und Effizienten Algorithmen.",
+      en: "Thesis: “Conversational Human-in-the-Loop Control for a Domestic Cleaning Robot”. Electives in Knowledge Representation and Efficient Algorithms.",
+      de: "Bachelorarbeit: „Conversational Human-in-the-Loop Control for a Domestic Cleaning Robot“. Wahlmodule in Wissensrepräsentation und Effizienten Algorithmen.",
     },
     tags: [
       { en: "Bachelor Thesis", de: "Bachelorarbeit" },
