@@ -11,6 +11,7 @@ import imageSearchImg from "../assets/projects/image-search.jpeg";
 import reactQuizImg from "../assets/projects/react-quiz.jpeg";
 import phpLoginImg from "../assets/projects/php-login.jpeg";
 import pathPlannerImg from "../assets/projects/path-planner.jpg";
+import particleFilterImg from "../assets/projects/particle-filter.jpg";
 import defensePhoto from "../assets/photos/defense-front.jpg";
 import defenseSide from "../assets/photos/defense-side.jpg";
 
@@ -66,6 +67,19 @@ export const PROJECTS = [
     links: [{ href: "https://github.com/si-brigui/path-planning-visualizer", label: "GitHub" }],
   },
 
+  {
+    id: "particle-filter",
+    title: "Particle Filter Localization",
+    badge: { en: "Robotics · Open Source", de: "Robotik · Open Source" },
+    category: "research",
+    image: particleFilterImg,
+    description: {
+      en: "A robot with a map but no idea where it is finds itself from noisy distance sensors. Monte Carlo localization from scratch: motion model, ray-cast sensors, systematic resampling and Augmented MCL recovery after a kidnapping.",
+      de: "Ein Roboter mit Karte, aber ohne Wissen über seine Position, findet sich anhand verrauschter Abstandssensoren. Monte-Carlo-Lokalisierung von Grund auf: Bewegungsmodell, Ray-Casting-Sensoren, systematisches Resampling und Augmented-MCL-Recovery nach einer Entführung.",
+    },
+    tech: ["Particle Filter", "Probabilistic Robotics", "React", "Canvas", "Vitest"],
+    links: [{ href: "https://github.com/si-brigui/particle-filter-localization", label: "GitHub" }],
+  },
   {
     id: "blokus",
     title: "Blokus",
@@ -261,4 +275,4 @@ export const PROJECTS = [
   },
 ];
 
-export const FEATURED_PROJECT_IDS = ["path-planner", "blokus", "scientific-computing"];
+export const FEATURED_PROJECT_IDS = ["path-planner", "particle-filter", "blokus"];
