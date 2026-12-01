@@ -10,7 +10,7 @@ function encode(data) {
 
 export default function Contact() {
   const { t, cvUrl } = useLang();
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [status, setStatus] = useState("idle");
 
   const links = [
     { label: t("contact.email"), value: EMAIL, href: `mailto:${EMAIL}` },
@@ -29,7 +29,6 @@ export default function Contact() {
     const data = Object.fromEntries(new FormData(form).entries());
     setStatus("sending");
     try {
-      // Netlify Forms: the static copy of this form lives in index.html
       const res = await fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },

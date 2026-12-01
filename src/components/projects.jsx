@@ -109,10 +109,6 @@ function ProjectCard({ item }) {
   );
 }
 
-/**
- * featured = short version for the home page (thesis + 3 projects + link).
- * Otherwise the full list with filter tabs.
- */
 export default function Projects({ featured = false }) {
   const { t } = useLang();
   const [activeTab, setActiveTab] = useState("all");

@@ -1,7 +1,3 @@
-/* =========================
-   Certificates 
-   ========================= */
-
 :root {
   --bg: #07070c;
   --card: rgba(255, 255, 255, 0.04);
@@ -18,7 +14,6 @@
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
 }
 
-/* ===== Section ===== */
 .certificates {
   padding: 90px 24px;
   background: radial-gradient(
@@ -56,20 +51,19 @@
   line-height: 1.55;
 }
 
-/* ===== Filters (no underline / no scrollbar) ===== */
 .certificates__filters {
   display: flex;
   justify-content: center;
   gap: 12px;
-  flex-wrap: wrap; /* ✅ wraps instead of horizontal scroll */
-  overflow: hidden; /* ✅ prevents scrollbar line */
+  flex-wrap: wrap;
+  overflow: hidden;
   margin: 26px 0 44px;
   padding: 0;
   border: 0;
 }
 
 .certificates__filters::-webkit-scrollbar {
-  display: none; /* extra safety */
+  display: none;
 }
 
 .certificates__filters button {
@@ -96,7 +90,6 @@
   color: #fff;
 }
 
-/* ===== Grid: 3 per row ===== */
 .certificates__grid {
   max-width: 1180px;
   margin: 0 auto;
@@ -106,7 +99,6 @@
   align-items: stretch;
 }
 
-/* ===== Card ===== */
 .cert-card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -209,7 +201,6 @@
   border-color: rgba(124, 108, 255, 0.4);
 }
 
-/* ===== Responsive ===== */
 @media (max-width: 1024px) {
   .certificates__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

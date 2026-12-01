@@ -7,7 +7,6 @@ export const CERT_FILTERS = [
 ];
 
 export const CERTIFICATES = [
-  /* ===== AI & Data ===== */
   {
     id: "llm-engineering",
     title: "LLM Engineering in Practice with Streamlit and OpenAI",
@@ -75,7 +74,6 @@ export const CERTIFICATES = [
     link: "https://matlabacademy.mathworks.com/progress/share/certificate.html?id=25320e10-7ddf-4725-b761-aa99ca73fe28",
   },
 
-  /* ===== Web ===== */
   {
     id: "ultimate-react",
     title: "The Ultimate React Course 2025",
@@ -122,7 +120,6 @@ export const CERTIFICATES = [
     link: "https://www.udemy.com/certificate/UC-50e4e904-8e02-4bae-a917-9429b557b0e9/",
   },
 
-  /* ===== CS & Tools ===== */
   {
     id: "git-masterclass",
     title: "Git & GitHub MasterClass",
@@ -160,7 +157,6 @@ export const CERTIFICATES = [
     link: "https://courses.cognitiveclass.ai/certificates/8332dcabaf54460fb53dd1c49ef5c70c",
   },
 
-  /* ===== Ways of working ===== */
   {
     id: "project-management",
     title: "The Project Management Course: Beginner to PROject Manager",

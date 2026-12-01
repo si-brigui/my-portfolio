@@ -14,7 +14,6 @@ import pathPlannerImg from "../assets/projects/path-planner.jpg";
 import defensePhoto from "../assets/photos/defense-front.jpg";
 import defenseSide from "../assets/photos/defense-side.jpg";
 
-
 export const THESIS = {
   photo: defensePhoto,
   photoSide: defenseSide,
@@ -53,7 +52,6 @@ const STUDENT = { en: "Student Project", de: "Eigenes Projekt" };
 const COURSE = { en: "Course Project", de: "Kursprojekt" };
 
 export const PROJECTS = [
-  /* ===== AI & Robotics ===== */
   {
     id: "path-planner",
     title: "Path Planning Visualizer",
@@ -68,7 +66,6 @@ export const PROJECTS = [
     links: [{ href: "https://github.com/si-brigui/path-planning-visualizer", label: "GitHub" }],
   },
 
-  /* ===== University ===== */
   {
     id: "blokus",
     title: "Blokus",
@@ -118,7 +115,6 @@ export const PROJECTS = [
     tech: ["VHDL", "FPGA", { en: "Embedded Systems", de: "Eingebettete Systeme" }],
   },
 
-  /* ===== Web ===== */
   {
     id: "coffee-paradise",
     title: "Coffee Paradise Website",

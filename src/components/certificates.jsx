@@ -38,10 +38,6 @@ function CertCard({ c }) {
   );
 }
 
-/**
- * featured = the newest AI certificates for the home page.
- * Otherwise every certificate with topic filters.
- */
 export default function Certificates({ featured = false }) {
   const { t, p } = useLang();
   const [filter, setFilter] = useState("all");

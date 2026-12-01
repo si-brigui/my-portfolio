@@ -1,6 +1,4 @@
-/* All interface texts in English and German. */
 export const UI = {
-  /* Navigation */
   "nav.home": { en: "Home", de: "Start" },
   "nav.projects": { en: "Projects", de: "Projekte" },
   "nav.research": { en: "Research", de: "Forschung" },
@@ -9,14 +7,12 @@ export const UI = {
   "nav.connect": { en: "Let's Connect", de: "Kontakt aufnehmen" },
   "nav.langLabel": { en: "Language", de: "Sprache" },
 
-  /* Page titles */
   "title.home": { en: "AI & Human-Robot Interaction", de: "KI & Mensch-Roboter-Interaktion" },
   "title.projects": { en: "Projects", de: "Projekte" },
   "title.research": { en: "Bachelor Thesis", de: "Bachelorarbeit" },
   "title.certificates": { en: "Certificates", de: "Zertifikate" },
   "title.notFound": { en: "Not found", de: "Nicht gefunden" },
 
-  /* Hero */
   "hero.badge": { en: "M.Sc. Computer Science · TU Braunschweig", de: "M.Sc. Informatik · TU Braunschweig" },
   "hero.hi": { en: "Hi! I'm", de: "Hallo! Ich bin" },
   "hero.p1": {
@@ -42,7 +38,6 @@ export const UI = {
     de: "B.Sc. Informatik · TU Dortmund, Abschluss 2026",
   },
 
-  /* Journey */
   "journey.title": { en: "Education & Journey", de: "Ausbildung & Werdegang" },
   "journey.sub": {
     en: "From science camps in Tunisia and an award in Taiwan to AI research in Germany.",
@@ -50,7 +45,6 @@ export const UI = {
   },
   "journey.current": { en: "Current", de: "Aktuell" },
 
-  /* Projects */
   "projects.featuredTitle": { en: "Featured Projects", de: "Ausgewählte Projekte" },
   "projects.featuredSub": {
     en: "My thesis on conversational AI and a few university projects I'm proud of.",
@@ -78,17 +72,14 @@ export const UI = {
   },
   "thesis.caption": { en: "Thesis defense · September 2026", de: "Verteidigung · September 2026" },
 
-  /* Research page */
   "research.back": { en: "← Back to home", de: "← Zur Startseite" },
 
-  /* Skills */
   "skills.title": { en: "Skills", de: "Kenntnisse" },
   "skills.sub": {
     en: "From LLM pipelines and user studies to Kotlin, Java and React.",
     de: "Von LLM-Pipelines und Nutzerstudien bis zu Kotlin, Java und React.",
   },
 
-  /* Certificates */
   "certs.featuredTitle": { en: "Latest Certificates", de: "Neueste Zertifikate" },
   "certs.featuredSub": {
     en: "Most recently on LLM engineering and evaluating AI agents.",
@@ -103,7 +94,6 @@ export const UI = {
   "certs.verify": { en: "Verify ↗", de: "Prüfen ↗" },
   "certs.seeAll": { en: "See all {n} certificates →", de: "Alle {n} Zertifikate ansehen →" },
 
-  /* Contact */
   "contact.title": { en: "Let’s Connect", de: "Kontakt" },
   "contact.sub": {
     en: "Open to research assistant (HiWi) roles, working student positions and collaborations in AI and robotics.",
@@ -123,13 +113,11 @@ export const UI = {
     de: "Das hat nicht geklappt. Bitte schreiben Sie mir direkt an {email}.",
   },
 
-  /* Footer */
   "footer.text": {
     en: "M.Sc. Computer Science student · AI & Robotics",
     de: "M.Sc.-Student Informatik · KI & Robotik",
   },
 
-  /* 404 */
   "nf.title": { en: "Page not found", de: "Seite nicht gefunden" },
   "nf.text": { en: "This page doesn’t exist (anymore).", de: "Diese Seite gibt es nicht (mehr)." },
   "nf.home": { en: "Go to the home page →", de: "Zur Startseite →" },

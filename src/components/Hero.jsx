@@ -9,13 +9,11 @@ export default function Hero() {
 
   return (
     <section id="home" className="hero">
-      {/* background layers */}
       <div className="hero__stars" aria-hidden="true" />
       <div className="hero__glow hero__glow--left" aria-hidden="true" />
       <div className="hero__glow hero__glow--right" aria-hidden="true" />
 
       <div className="hero__inner">
-        {/* LEFT */}
         <div className="hero__content">
           <span className="hero__badge">
             <span className="hero__dot" aria-hidden="true" />
@@ -48,7 +46,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* RIGHT */}
         <div className="hero__art">
           <div className="hero__planetGlow" aria-hidden="true" />
           <figure className="hero__photo">

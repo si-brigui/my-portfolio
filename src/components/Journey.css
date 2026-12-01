@@ -189,7 +189,6 @@
   }
 }
 
-/* Card with a photo on the right (TISF) */
 .journey__card.has-thumb {
   display: flex;
   gap: 20px;

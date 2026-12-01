@@ -185,7 +185,6 @@
   filter: drop-shadow(0 24px 70px rgba(0, 0, 0, 0.65));
 }
 
-/* starfield */
 .hero__stars {
   position: absolute;
   inset: 0;
@@ -195,7 +194,6 @@
   pointer-events: none;
 }
 
-/* big glows like the screenshot */
 .hero__glow {
   position: absolute;
   width: 520px;

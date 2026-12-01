@@ -20,8 +20,6 @@ import ResearchPage from "./pages/ResearchPage";
 
 const NAME = "Mohamed Radhi Brigui";
 
-/* Scrolls to #hash targets (also across pages) or to the top on page change,
-   and sets the browser tab title. */
 function PageEffects({ titleKey }) {
   const { pathname, hash } = useLocation();
   const { t } = useLang();
