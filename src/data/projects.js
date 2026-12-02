@@ -12,6 +12,8 @@ import reactQuizImg from "../assets/projects/react-quiz.jpeg";
 import phpLoginImg from "../assets/projects/php-login.jpeg";
 import pathPlannerImg from "../assets/projects/path-planner.jpg";
 import particleFilterImg from "../assets/projects/particle-filter.jpg";
+import askYourDocsImg from "../assets/projects/ask-your-docs.jpg";
+import jobCvMatcherImg from "../assets/projects/job-cv-matcher.jpg";
 import defensePhoto from "../assets/photos/defense-front.jpg";
 import defenseSide from "../assets/photos/defense-side.jpg";
 
@@ -54,6 +56,38 @@ const COURSE = { en: "Course Project", de: "Kursprojekt" };
 
 export const PROJECTS = [
   {
+    id: "ask-your-docs",
+    title: "Ask your docs",
+    badge: { en: "AI · RAG · Open Source", de: "KI · RAG · Open Source" },
+    category: "research",
+    image: askYourDocsImg,
+    description: {
+      en: "Chat with your own PDFs. Retrieval-augmented generation with page citations: PDF parsing, header removal, chunking and BM25 ranking written from scratch in the browser, and an LLM that answers only from the retrieved passages. Every claim links to the page it comes from.",
+      de: "Fragen an eigene PDFs stellen. Retrieval-Augmented Generation mit Seitenzitaten: PDF-Parsing, Entfernen von Kopfzeilen, Chunking und BM25-Ranking selbst implementiert im Browser, dazu ein LLM, das nur aus den gefundenen Passagen antwortet. Jede Aussage verweist auf ihre Seite.",
+    },
+    tech: ["RAG", "LLMs", "BM25", "React", "Serverless", "Vitest"],
+    links: [
+      { href: "https://askyourdocs2026.netlify.app/", label: "Live Demo" },
+      { href: "https://github.com/si-brigui/ask-your-docs", label: "GitHub" },
+    ],
+  },
+  {
+    id: "job-cv-matcher",
+    title: "Job ↔ CV Matcher",
+    badge: { en: "AI · NLP · Open Source", de: "KI · NLP · Open Source" },
+    category: "research",
+    image: jobCvMatcherImg,
+    description: {
+      en: "Explainable matching between a job ad and a CV in English or German. Extracts skills, separates must-haves from nice-to-haves, shows for every requirement the line in the ad and the proof in the CV, and suggests improvements. An optional LLM writes tailored CV bullet points without inventing experience.",
+      de: "Nachvollziehbarer Abgleich zwischen Stellenanzeige und Lebenslauf auf Deutsch oder Englisch. Erkennt Skills, trennt Muss- von Kann-Anforderungen, zeigt für jede Anforderung die Zeile in der Anzeige und den Nachweis im Lebenslauf und schlägt Verbesserungen vor. Ein optionales LLM formuliert passende Lebenslauf-Punkte, ohne Erfahrung zu erfinden.",
+    },
+    tech: ["NLP", "LLMs", { en: "Skill extraction", de: "Skill-Extraktion" }, "React", "Vitest"],
+    links: [
+      { href: "https://cvjobmatcher.netlify.app/", label: "Live Demo" },
+      { href: "https://github.com/si-brigui/job-cv-matcher", label: "GitHub" },
+    ],
+  },
+  {
     id: "path-planner",
     title: "Path Planning Visualizer",
     badge: { en: "Robotics · Open Source", de: "Robotik · Open Source" },
@@ -64,7 +98,10 @@ export const PROJECTS = [
       de: "Interaktive Pfadplanung für Roboter: Wände und Schlamm zeichnen, Start und Ziel verschieben und zusehen, wie A*, Dijkstra, BFS und Greedy-Suche eine Route planen. Planer selbst implementiert und getestet, mit Live-Neuplanung und direktem Vergleich.",
     },
     tech: ["React", "Canvas", "A*", "Dijkstra", "Vitest"],
-    links: [{ href: "https://github.com/si-brigui/path-planning-visualizer", label: "GitHub" }],
+    links: [
+      { href: "https://visualizer-4.netlify.app/", label: "Live Demo" },
+      { href: "https://github.com/si-brigui/path-planning-visualizer", label: "GitHub" },
+    ],
   },
 
   {
@@ -78,7 +115,10 @@ export const PROJECTS = [
       de: "Ein Roboter mit Karte, aber ohne Wissen über seine Position, findet sich anhand verrauschter Abstandssensoren. Monte-Carlo-Lokalisierung von Grund auf: Bewegungsmodell, Ray-Casting-Sensoren, systematisches Resampling und Augmented-MCL-Recovery nach einer Entführung.",
     },
     tech: ["Particle Filter", "Probabilistic Robotics", "React", "Canvas", "Vitest"],
-    links: [{ href: "https://github.com/si-brigui/particle-filter-localization", label: "GitHub" }],
+    links: [
+      { href: "https://localisation-4.netlify.app/", label: "Live Demo" },
+      { href: "https://github.com/si-brigui/particle-filter-localization", label: "GitHub" },
+    ],
   },
   {
     id: "blokus",
@@ -275,4 +315,4 @@ export const PROJECTS = [
   },
 ];
 
-export const FEATURED_PROJECT_IDS = ["path-planner", "particle-filter", "blokus"];
+export const FEATURED_PROJECT_IDS = ["ask-your-docs", "job-cv-matcher", "particle-filter"];
