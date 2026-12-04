@@ -37,6 +37,7 @@ const GROUPS = [
     title: { en: "Data & Tools", de: "Daten & Tools" },
     items: [
       "Git & GitHub",
+      "Docker",
       "Jupyter",
       "Power BI",
       "MySQL / PostgreSQL",
